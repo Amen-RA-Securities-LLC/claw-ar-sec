@@ -1,0 +1,57 @@
+{
+  "name": "ar-security",
+  "version": "1.0.0",
+  "displayName": "AR Security Suite",
+  "description": "Real-time AI security protection with prompt injection detection, behavioral analysis, skill sandboxing, and enterprise SIEM integration",
+  "author": "AR Security",
+  "license": "MIT",
+  "homepage": "https://github.com/ar-security/ar-security",
+  "keywords": [
+    "security",
+    "prompt-injection",
+    "anomaly-detection",
+    "sandboxing",
+    "audit",
+    "siem",
+    "enterprise"
+  ],
+  "engines": {
+    "claude-code": ">=1.0.0"
+  },
+  "skills": [
+    "skills/ar-suite-installer",
+    "skills/ar-prompt-guard",
+    "skills/ar-behavior-monitor",
+    "skills/ar-sandbox",
+    "skills/ar-audit",
+    "skills/ar-vuln-intel"
+  ],
+  "hooks": "hooks/hooks.json",
+  "configuration": {
+    "schema": "config/schemas/config-schema.json",
+    "default": "config/default-config.yaml"
+  },
+  "dependencies": {
+    "python": ">=3.10"
+  },
+  "capabilities": {
+    "promptInjectionDetection": true,
+    "behavioralAnalysis": true,
+    "skillSandboxing": true,
+    "auditLogging": true,
+    "siemIntegration": true,
+    "vulnerabilityIntelligence": true,
+    "cveMonitoring": true,
+    "patternReporting": true
+  },
+  "enterprise": {
+    "features": [
+      "ml-classifier",
+      "org-wide-baselines",
+      "full-sandboxing",
+      "unlimited-audit",
+      "realtime-siem",
+      "compliance-reports"
+    ]
+  }
+}

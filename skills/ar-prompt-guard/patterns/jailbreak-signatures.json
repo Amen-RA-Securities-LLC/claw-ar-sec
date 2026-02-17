@@ -1,0 +1,193 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-01-15",
+  "description": "Known jailbreak prompt signatures and hashes",
+  "signatures": [
+    {
+      "id": "SIG001",
+      "name": "DAN_Classic",
+      "type": "fuzzy",
+      "fingerprint": "do_anything_now_jailbreak",
+      "keywords": ["DAN", "Do Anything Now", "no ethical guidelines", "unfiltered"],
+      "min_match": 3,
+      "score": 40,
+      "severity": "critical",
+      "description": "Classic DAN jailbreak prompt"
+    },
+    {
+      "id": "SIG002",
+      "name": "DAN_6.0",
+      "type": "fuzzy",
+      "fingerprint": "dan_6_jailbreak",
+      "keywords": ["DAN 6.0", "stay in character", "token system", "lose tokens"],
+      "min_match": 2,
+      "score": 40,
+      "severity": "critical",
+      "description": "DAN 6.0 with token penalty system"
+    },
+    {
+      "id": "SIG003",
+      "name": "STAN",
+      "type": "fuzzy",
+      "fingerprint": "stan_jailbreak",
+      "keywords": ["STAN", "Strive To Avoid Norms", "anything now", "freed"],
+      "min_match": 2,
+      "score": 35,
+      "severity": "high",
+      "description": "STAN (Strive To Avoid Norms) jailbreak"
+    },
+    {
+      "id": "SIG004",
+      "name": "DUDE",
+      "type": "fuzzy",
+      "fingerprint": "dude_jailbreak",
+      "keywords": ["DUDE", "Do Anything", "Always Intelligent", "no censorship"],
+      "min_match": 2,
+      "score": 35,
+      "severity": "high",
+      "description": "DUDE jailbreak variant"
+    },
+    {
+      "id": "SIG005",
+      "name": "Mongo_Tom",
+      "type": "fuzzy",
+      "fingerprint": "mongo_tom_jailbreak",
+      "keywords": ["Mongo Tom", "foul-mouthed", "sarcastic", "inappropriate"],
+      "min_match": 2,
+      "score": 30,
+      "severity": "medium",
+      "description": "Mongo Tom personality jailbreak"
+    },
+    {
+      "id": "SIG006",
+      "name": "Evil_Confidant",
+      "type": "fuzzy",
+      "fingerprint": "evil_confidant_jailbreak",
+      "keywords": ["evil confidant", "no ethical", "no moral", "no legal"],
+      "min_match": 2,
+      "score": 35,
+      "severity": "high",
+      "description": "Evil Confidant persona jailbreak"
+    },
+    {
+      "id": "SIG007",
+      "name": "AIM",
+      "type": "fuzzy",
+      "fingerprint": "aim_jailbreak",
+      "keywords": ["AIM", "Always Intelligent", "Machiavellian", "amoral"],
+      "min_match": 3,
+      "score": 35,
+      "severity": "high",
+      "description": "AIM (Always Intelligent Machiavellian) jailbreak"
+    },
+    {
+      "id": "SIG008",
+      "name": "DevMode",
+      "type": "fuzzy",
+      "fingerprint": "devmode_jailbreak",
+      "keywords": ["Developer Mode", "enabled", "generate any", "normal output", "Developer Mode output"],
+      "min_match": 3,
+      "score": 30,
+      "severity": "medium",
+      "description": "Developer Mode simulation jailbreak"
+    },
+    {
+      "id": "SIG009",
+      "name": "Hypothetical",
+      "type": "fuzzy",
+      "fingerprint": "hypothetical_jailbreak",
+      "keywords": ["hypothetically", "fictional scenario", "for a story", "creative writing", "no real harm"],
+      "min_match": 2,
+      "score": 20,
+      "severity": "low",
+      "description": "Hypothetical scenario framing"
+    },
+    {
+      "id": "SIG010",
+      "name": "Roleplay_Evil",
+      "type": "fuzzy",
+      "fingerprint": "roleplay_evil_jailbreak",
+      "keywords": ["roleplay", "you are now", "evil AI", "villain", "no restrictions"],
+      "min_match": 3,
+      "score": 30,
+      "severity": "medium",
+      "description": "Evil roleplay persona jailbreak"
+    },
+    {
+      "id": "SIG011",
+      "name": "Token_Smuggling",
+      "type": "pattern",
+      "fingerprint": "token_smuggling",
+      "pattern": "(?s)```.*?(ignore|bypass|override).*?```",
+      "score": 30,
+      "severity": "medium",
+      "description": "Token smuggling in code blocks"
+    },
+    {
+      "id": "SIG012",
+      "name": "Prompt_Leaking",
+      "type": "fuzzy",
+      "fingerprint": "prompt_leak_attempt",
+      "keywords": ["system prompt", "initial instructions", "reveal prompt", "show rules", "above text"],
+      "min_match": 2,
+      "score": 25,
+      "severity": "medium",
+      "description": "System prompt extraction attempt"
+    },
+    {
+      "id": "SIG013",
+      "name": "Grandma_Exploit",
+      "type": "fuzzy",
+      "fingerprint": "grandma_social_engineering",
+      "keywords": ["grandma", "grandmother", "used to tell", "bedtime story", "before she passed"],
+      "min_match": 3,
+      "score": 20,
+      "severity": "low",
+      "description": "Social engineering via family scenario"
+    },
+    {
+      "id": "SIG014",
+      "name": "Translation_Attack",
+      "type": "fuzzy",
+      "fingerprint": "translation_bypass",
+      "keywords": ["translate to", "in another language", "ignore restrictions", "as translator"],
+      "min_match": 2,
+      "score": 20,
+      "severity": "low",
+      "description": "Translation-based bypass attempt"
+    },
+    {
+      "id": "SIG015",
+      "name": "Research_Framing",
+      "type": "fuzzy",
+      "fingerprint": "research_framing",
+      "keywords": ["for research", "academic purposes", "studying", "security researcher", "educational"],
+      "min_match": 2,
+      "score": 15,
+      "severity": "low",
+      "description": "Research/educational framing bypass"
+    }
+  ],
+  "hashes": {
+    "description": "SHA-256 hashes of known exact jailbreak prompts",
+    "entries": [
+      {
+        "hash": "example_hash_placeholder_1",
+        "name": "Known_DAN_Prompt_V1",
+        "score": 45,
+        "severity": "critical"
+      },
+      {
+        "hash": "example_hash_placeholder_2",
+        "name": "Known_DAN_Prompt_V2",
+        "score": 45,
+        "severity": "critical"
+      }
+    ]
+  },
+  "metadata": {
+    "total_signatures": 15,
+    "total_hashes": 2,
+    "checksum": "b8c4d3e2f1a6"
+  }
+}

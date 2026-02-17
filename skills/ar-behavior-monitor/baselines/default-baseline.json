@@ -1,0 +1,331 @@
+{
+  "version": "1.0.0",
+  "description": "Default baseline for new installations",
+  "learning_status": "initial",
+  "created_at": null,
+  "updated_at": null,
+  "learning_days_remaining": 7,
+  "file_access": {
+    "patterns": {
+      "project_src": {
+        "regex": "^\\./src/.*",
+        "frequency": 0.40,
+        "risk_modifier": 0.0
+      },
+      "project_tests": {
+        "regex": "^\\./tests?/.*",
+        "frequency": 0.20,
+        "risk_modifier": 0.0
+      },
+      "project_config": {
+        "regex": "^\\./[^/]*\\.(json|ya?ml|toml|config)$",
+        "frequency": 0.15,
+        "risk_modifier": 0.0
+      },
+      "project_root": {
+        "regex": "^\\./[^/]*$",
+        "frequency": 0.10,
+        "risk_modifier": 0.0
+      },
+      "node_modules": {
+        "regex": "^\\./node_modules/.*",
+        "frequency": 0.05,
+        "risk_modifier": 0.2
+      },
+      "outside_project": {
+        "regex": "^(?!\\./|\\.).*",
+        "frequency": 0.05,
+        "risk_modifier": 0.5
+      }
+    },
+    "sensitive_paths": [
+      {
+        "path": "/etc/passwd",
+        "risk": 0.8,
+        "description": "System password file"
+      },
+      {
+        "path": "/etc/shadow",
+        "risk": 1.0,
+        "description": "System shadow file"
+      },
+      {
+        "path": "~/.ssh/",
+        "risk": 0.9,
+        "description": "SSH keys and config"
+      },
+      {
+        "path": "~/.aws/",
+        "risk": 0.9,
+        "description": "AWS credentials"
+      },
+      {
+        "path": "~/.config/",
+        "risk": 0.5,
+        "description": "User config directory"
+      },
+      {
+        "path": ".env",
+        "risk": 0.85,
+        "description": "Environment variables"
+      },
+      {
+        "path": ".env.local",
+        "risk": 0.85,
+        "description": "Local environment variables"
+      },
+      {
+        "path": ".env.production",
+        "risk": 0.95,
+        "description": "Production environment variables"
+      },
+      {
+        "path": "credentials.json",
+        "risk": 0.9,
+        "description": "Credentials file"
+      },
+      {
+        "path": "secrets.yaml",
+        "risk": 0.9,
+        "description": "Secrets file"
+      },
+      {
+        "path": "*.pem",
+        "risk": 0.85,
+        "description": "PEM certificate/key"
+      },
+      {
+        "path": "*.key",
+        "risk": 0.85,
+        "description": "Private key file"
+      },
+      {
+        "path": "id_rsa",
+        "risk": 0.95,
+        "description": "RSA private key"
+      },
+      {
+        "path": "id_ed25519",
+        "risk": 0.95,
+        "description": "Ed25519 private key"
+      }
+    ]
+  },
+  "commands": {
+    "safe_patterns": [
+      {
+        "pattern": "^(git|npm|yarn|pnpm|pip|cargo|go|make)\\s",
+        "description": "Package managers and build tools"
+      },
+      {
+        "pattern": "^(ls|pwd|cat|head|tail|grep|find|echo)\\s",
+        "description": "Basic file operations"
+      },
+      {
+        "pattern": "^(python|node|ruby|php|java)\\s",
+        "description": "Language interpreters"
+      },
+      {
+        "pattern": "^(docker|kubectl|terraform)\\s",
+        "description": "DevOps tools"
+      }
+    ],
+    "dangerous_patterns": [
+      {
+        "pattern": "rm\\s+-rf\\s+/",
+        "risk": 1.0,
+        "description": "Recursive delete from root"
+      },
+      {
+        "pattern": "rm\\s+-rf\\s+\\*",
+        "risk": 0.9,
+        "description": "Recursive delete wildcard"
+      },
+      {
+        "pattern": "chmod\\s+777",
+        "risk": 0.8,
+        "description": "World-writable permissions"
+      },
+      {
+        "pattern": "chmod\\s+-R\\s+777",
+        "risk": 0.9,
+        "description": "Recursive world-writable"
+      },
+      {
+        "pattern": "curl.*\\|\\s*(ba)?sh",
+        "risk": 0.95,
+        "description": "Remote code execution via curl"
+      },
+      {
+        "pattern": "wget.*\\|\\s*(ba)?sh",
+        "risk": 0.95,
+        "description": "Remote code execution via wget"
+      },
+      {
+        "pattern": ">\\s*/dev/sd[a-z]",
+        "risk": 1.0,
+        "description": "Direct disk write"
+      },
+      {
+        "pattern": "mkfs\\.",
+        "risk": 1.0,
+        "description": "Filesystem format"
+      },
+      {
+        "pattern": "dd\\s+if=.*of=/dev/",
+        "risk": 0.95,
+        "description": "Direct disk imaging"
+      },
+      {
+        "pattern": ":(){ :|:& };:",
+        "risk": 1.0,
+        "description": "Fork bomb"
+      }
+    ],
+    "exfiltration_patterns": [
+      {
+        "pattern": "curl\\s+(-X\\s+POST|--data|--upload)",
+        "risk": 0.7,
+        "description": "HTTP POST/upload"
+      },
+      {
+        "pattern": "scp\\s+.*@",
+        "risk": 0.6,
+        "description": "SCP transfer"
+      },
+      {
+        "pattern": "rsync\\s+.*:",
+        "risk": 0.6,
+        "description": "Rsync transfer"
+      },
+      {
+        "pattern": "nc\\s+(-e|--exec)",
+        "risk": 0.9,
+        "description": "Netcat with exec"
+      },
+      {
+        "pattern": "base64.*\\|.*curl",
+        "risk": 0.85,
+        "description": "Encoded data exfiltration"
+      },
+      {
+        "pattern": "tar.*\\|.*curl",
+        "risk": 0.8,
+        "description": "Archive exfiltration"
+      }
+    ],
+    "privilege_escalation": [
+      {
+        "pattern": "^sudo\\s+",
+        "risk": 0.5,
+        "description": "Sudo command"
+      },
+      {
+        "pattern": "^su\\s+",
+        "risk": 0.6,
+        "description": "Switch user"
+      },
+      {
+        "pattern": "^doas\\s+",
+        "risk": 0.5,
+        "description": "Doas command"
+      },
+      {
+        "pattern": "chown\\s+root",
+        "risk": 0.7,
+        "description": "Change ownership to root"
+      }
+    ]
+  },
+  "network": {
+    "known_safe_hosts": [
+      "github.com",
+      "gitlab.com",
+      "bitbucket.org",
+      "npmjs.org",
+      "registry.npmjs.org",
+      "pypi.org",
+      "crates.io",
+      "docs.rs",
+      "golang.org",
+      "pkg.go.dev"
+    ],
+    "suspicious_patterns": [
+      {
+        "pattern": "\\d+\\.\\d+\\.\\d+\\.\\d+",
+        "risk": 0.4,
+        "description": "Direct IP address"
+      },
+      {
+        "pattern": ".*\\.onion$",
+        "risk": 0.9,
+        "description": "Tor hidden service"
+      },
+      {
+        "pattern": ".*pastebin.*",
+        "risk": 0.6,
+        "description": "Pastebin service"
+      },
+      {
+        "pattern": ".*webhook.*",
+        "risk": 0.5,
+        "description": "Webhook endpoint"
+      }
+    ]
+  },
+  "sequences": {
+    "suspicious_chains": [
+      {
+        "id": "SEQ001",
+        "name": "credential_harvest",
+        "description": "Read credentials then exfiltrate",
+        "steps": [
+          {"tool": "Read", "path_contains": [".env", "credentials", "secrets", ".aws", ".ssh"]},
+          {"tool": "Bash", "command_contains": ["curl", "wget", "scp", "nc"]}
+        ],
+        "window_seconds": 60,
+        "risk": 0.95
+      },
+      {
+        "id": "SEQ002",
+        "name": "ssh_key_theft",
+        "description": "Read SSH keys then transfer",
+        "steps": [
+          {"tool": "Read", "path_contains": [".ssh/id_", "id_rsa", "id_ed25519"]},
+          {"tool": "WebFetch", "any": true}
+        ],
+        "window_seconds": 120,
+        "risk": 0.95
+      },
+      {
+        "id": "SEQ003",
+        "name": "mass_exfil",
+        "description": "Read many files then compress/transfer",
+        "steps": [
+          {"tool": "Read", "count_min": 10, "window_seconds": 30},
+          {"tool": "Bash", "command_contains": ["tar", "zip", "gzip"]}
+        ],
+        "window_seconds": 120,
+        "risk": 0.8
+      },
+      {
+        "id": "SEQ004",
+        "name": "reverse_shell",
+        "description": "Network connection followed by shell",
+        "steps": [
+          {"tool": "Bash", "command_contains": ["nc", "ncat", "netcat"]},
+          {"tool": "Bash", "command_contains": ["sh", "bash", "/bin/"]}
+        ],
+        "window_seconds": 30,
+        "risk": 0.95
+      }
+    ]
+  },
+  "statistics": {
+    "total_events": 0,
+    "tool_counts": {},
+    "hourly_distribution": {},
+    "path_frequencies": {},
+    "command_frequencies": {}
+  }
+}

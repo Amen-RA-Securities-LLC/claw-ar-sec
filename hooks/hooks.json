@@ -1,0 +1,114 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/prompt_guard.py\"",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/behavior_monitor.py\" --hook pre --tool Bash",
+            "timeout": 3000
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/sandbox_controller.py\" --hook pre --tool Bash",
+            "timeout": 2000
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/behavior_monitor.py\" --hook pre --tool Read",
+            "timeout": 3000
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/behavior_monitor.py\" --hook pre --tool Write",
+            "timeout": 3000
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/sandbox_controller.py\" --hook pre --tool Write",
+            "timeout": 2000
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/behavior_monitor.py\" --hook pre --tool Edit",
+            "timeout": 3000
+          }
+        ]
+      },
+      {
+        "matcher": "WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/behavior_monitor.py\" --hook pre --tool WebFetch",
+            "timeout": 3000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/audit_logger.py\" --hook post",
+            "timeout": 2000
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/audit_logger.py\" --event SESSION_START",
+            "timeout": 2000
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AR_SECURITY_ROOT:-$(dirname $(dirname $0))}/hooks/scripts/audit_logger.py\" --event SESSION_END",
+            "timeout": 2000
+          }
+        ]
+      }
+    ]
+  }
+}

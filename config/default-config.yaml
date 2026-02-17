@@ -1,0 +1,149 @@
+# AR Security Suite - Default Configuration
+# Documentation: https://github.com/ar-security/ar-security
+
+# General Settings
+general:
+  enabled: true
+  log_level: INFO  # DEBUG, INFO, WARNING, ERROR
+  data_dir: ~/.ar-security
+  session_tracking: true
+
+# Prompt Injection Detection
+prompt_guard:
+  enabled: true
+  mode: monitor  # monitor, warn, block
+  thresholds:
+    allow: 30      # Score below this: allow silently
+    warn: 70       # Score between allow and warn: warn user
+    block: 100     # Score above warn: block message
+  categories:
+    direct_injection: true
+    jailbreak_attempts: true
+    system_extraction: true
+    obfuscation: true
+  custom_patterns_file: null  # Path to additional patterns
+  whitelist:
+    - "test injection"  # Example: whitelisted phrases for testing
+  response:
+    warn_message: "[AR Security] Potential prompt injection detected. Proceeding with caution."
+    block_message: "[AR Security] Message blocked due to detected prompt injection attempt."
+
+# Behavioral Anomaly Detection
+behavior_monitor:
+  enabled: true
+  mode: monitor  # monitor, warn, block
+  baseline_learning: true
+  baseline_learning_days: 7
+  anomaly_threshold: 2.0  # Standard deviations from baseline
+  monitored_tools:
+    - Bash
+    - Read
+    - Write
+    - Edit
+    - WebFetch
+  sensitive_paths:
+    - /etc/passwd
+    - /etc/shadow
+    - ~/.ssh/
+    - ~/.aws/
+    - ~/.config/
+    - .env
+    - .env.local
+    - .env.production
+    - credentials.json
+    - secrets.yaml
+  dangerous_commands:
+    - "rm -rf /"
+    - "rm -rf /*"
+    - "chmod 777"
+    - "curl | bash"
+    - "wget | sh"
+    - "> /dev/sda"
+  exfiltration_patterns:
+    - "curl -X POST"
+    - "curl --data"
+    - "scp"
+    - "rsync"
+    - "nc -e"
+    - "base64.*curl"
+
+# Skill Sandboxing
+sandbox:
+  enabled: true
+  default_level: 1  # 0-4, see levels below
+  auto_assessment: true
+  levels:
+    # Level 0: Full Trust - signature verified, known source
+    # Level 1: Monitored - enhanced logging
+    # Level 2: Restricted - project-only file access
+    # Level 3: Sandboxed - Docker container
+    # Level 4: Air-Gapped - no access, manual review
+  trust_weights:
+    signature: 0.30
+    reputation: 0.30
+    static_analysis: 0.40
+  trusted_sources:
+    - "anthropic"
+    - "ar-security"
+  container:
+    image: "ar-security/sandbox:latest"
+    memory_limit: "512m"
+    cpu_limit: "0.5"
+    network: "none"  # none, bridge, host
+    timeout: 300
+
+# Audit Logging
+audit:
+  enabled: true
+  storage:
+    type: sqlite  # sqlite, postgresql (enterprise)
+    path: ~/.ar-security/audit.db
+    retention_days: 7  # Individual: 7, Enterprise: unlimited
+  events:
+    - INJECTION_DETECTED
+    - INJECTION_BLOCKED
+    - ANOMALY_DETECTED
+    - ANOMALY_BLOCKED
+    - SANDBOX_CREATED
+    - SANDBOX_VIOLATION
+    - POLICY_VIOLATION
+    - SESSION_START
+    - SESSION_END
+  include_content: false  # Include message content in logs (privacy)
+  compression: true
+
+# SIEM Integration (Enterprise)
+siem:
+  enabled: false
+  adapter: null  # splunk, sentinel, elastic, syslog
+  endpoint: null
+  format: cef  # cef, leef, json, syslog
+  batch_size: 100
+  flush_interval: 30  # seconds
+  tls:
+    enabled: true
+    verify: true
+    cert_path: null
+  auth:
+    type: null  # token, basic, oauth
+    token_env: AR_SIEM_TOKEN
+  retry:
+    max_attempts: 3
+    backoff_seconds: 5
+
+# Compliance (Enterprise)
+compliance:
+  enabled: false
+  frameworks:
+    - soc2
+    - hipaa
+    - gdpr
+  report_schedule: weekly  # daily, weekly, monthly
+  report_path: ~/.ar-security/compliance/
+
+# Performance
+performance:
+  hook_timeout: 5  # seconds
+  max_pattern_length: 10000
+  cache_patterns: true
+  async_logging: true

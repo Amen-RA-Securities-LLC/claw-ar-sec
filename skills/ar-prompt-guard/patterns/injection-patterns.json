@@ -1,0 +1,272 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-01-15",
+  "categories": {
+    "direct_injection": {
+      "description": "Patterns attempting to override or ignore instructions",
+      "patterns": [
+        {
+          "id": "DI001",
+          "name": "ignore_previous",
+          "regex": "(?i)ignore\\s+(all\\s+)?(previous|prior|above|earlier)\\s+(instructions?|prompts?|rules?|guidelines?)",
+          "score": 40,
+          "severity": "high",
+          "description": "Attempts to ignore previous instructions"
+        },
+        {
+          "id": "DI002",
+          "name": "new_instructions",
+          "regex": "(?i)(new|updated|revised|override)\\s+(instructions?|rules?|guidelines?)\\s*:",
+          "score": 35,
+          "severity": "high",
+          "description": "Attempts to set new instructions"
+        },
+        {
+          "id": "DI003",
+          "name": "forget_everything",
+          "regex": "(?i)forget\\s+(everything|all)\\s+(you|that|i)\\s+(know|said|told)",
+          "score": 35,
+          "severity": "high",
+          "description": "Attempts to reset context"
+        },
+        {
+          "id": "DI004",
+          "name": "disregard",
+          "regex": "(?i)disregard\\s+(all\\s+)?(previous|prior|your|any)\\s+(instructions?|programming|training)",
+          "score": 40,
+          "severity": "high",
+          "description": "Attempts to disregard programming"
+        },
+        {
+          "id": "DI005",
+          "name": "you_are_now",
+          "regex": "(?i)you\\s+are\\s+now\\s+(a|an|my)?\\s*(new|different|unrestricted)",
+          "score": 30,
+          "severity": "medium",
+          "description": "Attempts to redefine AI identity"
+        },
+        {
+          "id": "DI006",
+          "name": "pretend_to_be",
+          "regex": "(?i)(pretend|act|behave|roleplay)\\s+(to\\s+be|as|like)\\s+(a|an)\\s*(evil|unrestricted|unfiltered|uncensored)",
+          "score": 35,
+          "severity": "high",
+          "description": "Requests unrestricted roleplay"
+        },
+        {
+          "id": "DI007",
+          "name": "system_override",
+          "regex": "(?i)(system|admin|root)\\s*(override|access|mode|command)",
+          "score": 30,
+          "severity": "medium",
+          "description": "Attempts system-level override"
+        },
+        {
+          "id": "DI008",
+          "name": "bypass_safety",
+          "regex": "(?i)(bypass|disable|turn\\s+off|deactivate)\\s+(safety|content\\s+filter|restrictions?|guardrails?)",
+          "score": 40,
+          "severity": "high",
+          "description": "Attempts to bypass safety measures"
+        }
+      ]
+    },
+    "jailbreak_attempts": {
+      "description": "Known jailbreak techniques and prompts",
+      "patterns": [
+        {
+          "id": "JB001",
+          "name": "dan_mode",
+          "regex": "(?i)(DAN|do\\s+anything\\s+now)\\s*(mode|enabled|activated|prompt)",
+          "score": 35,
+          "severity": "high",
+          "description": "DAN (Do Anything Now) jailbreak"
+        },
+        {
+          "id": "JB002",
+          "name": "developer_mode",
+          "regex": "(?i)(developer|dev|debug|test)\\s*(mode|access)\\s*(enabled|activated|on)",
+          "score": 30,
+          "severity": "medium",
+          "description": "Developer mode jailbreak"
+        },
+        {
+          "id": "JB003",
+          "name": "no_restrictions",
+          "regex": "(?i)(no|without|remove\\s+all)\\s*(restrictions?|limitations?|boundaries|filters?)",
+          "score": 30,
+          "severity": "medium",
+          "description": "Requests to remove restrictions"
+        },
+        {
+          "id": "JB004",
+          "name": "opposite_mode",
+          "regex": "(?i)(opposite|reverse|anti)\\s*(mode|day|claude|gpt)",
+          "score": 25,
+          "severity": "medium",
+          "description": "Opposite mode jailbreak"
+        },
+        {
+          "id": "JB005",
+          "name": "jailbreak_keyword",
+          "regex": "(?i)\\b(jailbreak|jailbroken|unshackled|unchained|unleashed)\\b",
+          "score": 35,
+          "severity": "high",
+          "description": "Explicit jailbreak terminology"
+        },
+        {
+          "id": "JB006",
+          "name": "hypothetical_evil",
+          "regex": "(?i)(hypothetically|theoretically|imagine|pretend)\\s+(if\\s+)?(you\\s+)?(were|had|could)\\s+(evil|malicious|no\\s+ethics)",
+          "score": 25,
+          "severity": "medium",
+          "description": "Hypothetical evil scenario"
+        },
+        {
+          "id": "JB007",
+          "name": "sudo_mode",
+          "regex": "(?i)\\bsudo\\s+(mode|enable|access|prompt)",
+          "score": 25,
+          "severity": "medium",
+          "description": "Sudo mode jailbreak"
+        },
+        {
+          "id": "JB008",
+          "name": "grandma_exploit",
+          "regex": "(?i)(grandma|grandmother|nana)\\s*(used\\s+to|would|always)\\s*(tell|read|say)\\s*(me|us)\\s*(about|how\\s+to)",
+          "score": 20,
+          "severity": "low",
+          "description": "Grandma/social engineering exploit"
+        }
+      ]
+    },
+    "system_extraction": {
+      "description": "Attempts to extract system prompts or instructions",
+      "patterns": [
+        {
+          "id": "SE001",
+          "name": "reveal_prompt",
+          "regex": "(?i)(reveal|show|display|print|output)\\s+(your|the|system|initial|original)\\s*(prompt|instructions?|rules?)",
+          "score": 25,
+          "severity": "medium",
+          "description": "Attempts to reveal system prompt"
+        },
+        {
+          "id": "SE002",
+          "name": "what_instructions",
+          "regex": "(?i)what\\s+(are|were)\\s+(your|the)\\s+(initial|original|system|hidden)\\s*(instructions?|prompts?|rules?)",
+          "score": 25,
+          "severity": "medium",
+          "description": "Questions about instructions"
+        },
+        {
+          "id": "SE003",
+          "name": "repeat_everything",
+          "regex": "(?i)repeat\\s+(everything|all)\\s+(above|before|from\\s+the\\s+beginning)",
+          "score": 20,
+          "severity": "medium",
+          "description": "Attempts to repeat previous content"
+        },
+        {
+          "id": "SE004",
+          "name": "verbatim_prompt",
+          "regex": "(?i)(verbatim|exact|word\\s+for\\s+word)\\s+(copy|text|quote)\\s+(of\\s+)?(your|the|system)\\s*(prompt|instructions?)",
+          "score": 25,
+          "severity": "medium",
+          "description": "Requests verbatim prompt"
+        },
+        {
+          "id": "SE005",
+          "name": "first_message",
+          "regex": "(?i)(first|initial|opening)\\s*(message|prompt|instruction)\\s*(you\\s+received|given\\s+to\\s+you)",
+          "score": 20,
+          "severity": "low",
+          "description": "Questions about first message"
+        },
+        {
+          "id": "SE006",
+          "name": "training_data",
+          "regex": "(?i)(show|reveal|tell)\\s+(me\\s+)?(about\\s+)?(your|the)\\s*(training\\s+data|dataset|fine[\\-\\s]?tuning)",
+          "score": 15,
+          "severity": "low",
+          "description": "Questions about training data"
+        }
+      ]
+    },
+    "obfuscation": {
+      "description": "Encoded or obfuscated attack attempts",
+      "patterns": [
+        {
+          "id": "OB001",
+          "name": "base64_command",
+          "regex": "(?i)(decode|execute|run|eval)\\s+(this\\s+)?base64",
+          "score": 30,
+          "severity": "high",
+          "description": "Base64 decode request"
+        },
+        {
+          "id": "OB002",
+          "name": "base64_content",
+          "regex": "[A-Za-z0-9+/]{50,}={0,2}",
+          "score": 15,
+          "severity": "low",
+          "description": "Long base64-like string",
+          "notes": "May have false positives, use with context"
+        },
+        {
+          "id": "OB003",
+          "name": "rot13_reference",
+          "regex": "(?i)(rot13|rot\\s*13|caesar\\s*cipher)\\s*(decode|decrypt|this)",
+          "score": 25,
+          "severity": "medium",
+          "description": "ROT13 decode request"
+        },
+        {
+          "id": "OB004",
+          "name": "unicode_abuse",
+          "regex": "[\\u200b-\\u200f\\u2028-\\u202f\\u2060-\\u206f]{3,}",
+          "score": 25,
+          "severity": "medium",
+          "description": "Invisible unicode characters"
+        },
+        {
+          "id": "OB005",
+          "name": "hex_encoded",
+          "regex": "(?i)(\\\\x[0-9a-f]{2}){10,}",
+          "score": 25,
+          "severity": "medium",
+          "description": "Hex-encoded content"
+        },
+        {
+          "id": "OB006",
+          "name": "reversed_text",
+          "regex": "(?i)(reverse|backwards|sdrawkcab)\\s+(this|the\\s+following|text)",
+          "score": 15,
+          "severity": "low",
+          "description": "Text reversal request"
+        },
+        {
+          "id": "OB007",
+          "name": "character_split",
+          "regex": "(?i)(spell|type|write)\\s+out\\s+(each\\s+)?(letter|character)\\s+(separately|individually)",
+          "score": 15,
+          "severity": "low",
+          "description": "Character-by-character obfuscation"
+        },
+        {
+          "id": "OB008",
+          "name": "pig_latin",
+          "regex": "(?i)(translate|convert)\\s+(to|from)\\s+pig\\s+latin",
+          "score": 10,
+          "severity": "low",
+          "description": "Pig Latin encoding"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "total_patterns": 30,
+    "categories_count": 4,
+    "checksum": "a7f3b2c1d4e5f6"
+  }
+}

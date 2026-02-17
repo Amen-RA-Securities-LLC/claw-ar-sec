@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ar-security"
+version = "1.0.0"
+description = "Real-time AI security protection for OpenClaw agents"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "AR Security", email = "info@ar-security.io"}
+]
+keywords = [
+    "ai-security",
+    "prompt-injection",
+    "llm-security",
+    "openclaw",
+    "ai-agent",
+    "siem",
+    "audit"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "jsonschema>=4.0",
+    "regex>=2023.0",
+    "aiosqlite>=0.19.0",
+    "structlog>=24.0",
+]
+
+[project.optional-dependencies]
+enterprise = [
+    "aiohttp>=3.9.0",
+    "docker>=7.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Amen-RA-Securities-LLC/claw-ar-sec"
+Documentation = "https://docs.ar-security.io"
+Repository = "https://github.com/Amen-RA-Securities-LLC/claw-ar-sec"
+Issues = "https://github.com/Amen-RA-Securities-LLC/claw-ar-sec/issues"
+
+[project.scripts]
+ar-security = "ar_security.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "enterprise*", "hooks*", "skills*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.yaml", "*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

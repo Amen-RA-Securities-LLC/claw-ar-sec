@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ar-security.io/schemas/config-schema.json",
+  "title": "AR Security Configuration Schema",
+  "description": "JSON Schema for AR Security Suite configuration",
+  "type": "object",
+  "properties": {
+    "general": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean", "default": true},
+        "log_level": {"type": "string", "enum": ["DEBUG", "INFO", "WARNING", "ERROR"], "default": "INFO"},
+        "data_dir": {"type": "string", "default": "~/.ar-security"},
+        "session_tracking": {"type": "boolean", "default": true}
+      },
+      "additionalProperties": false
+    },
+    "prompt_guard": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean", "default": true},
+        "mode": {"type": "string", "enum": ["monitor", "warn", "block"], "default": "monitor"},
+        "thresholds": {
+          "type": "object",
+          "properties": {
+            "allow": {"type": "integer", "minimum": 0, "maximum": 100, "default": 30},
+            "warn": {"type": "integer", "minimum": 0, "maximum": 100, "default": 70},
+            "block": {"type": "integer", "minimum": 0, "maximum": 100, "default": 100}
+          },
+          "additionalProperties": false
+        },
+        "categories": {
+          "type": "object",
+          "properties": {
+            "direct_injection": {"type": "boolean", "default": true},
+            "jailbreak_attempts": {"type": "boolean", "default": true},
+            "system_extraction": {"type": "boolean", "default": true},
+            "obfuscation": {"type": "boolean", "default": true}
+          },
+          "additionalProperties": false
+        },
+        "custom_patterns_file": {"type": ["string", "null"], "default": null},
+        "whitelist": {"type": "array", "items": {"type": "string"}, "default": []},
+        "response": {
+          "type": "object",
+          "properties": {
+            "warn_message": {"type": "string"},
+            "block_message": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "behavior_monitor": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean", "default": true},
+        "mode": {"type": "string", "enum": ["monitor", "warn", "block"], "default": "monitor"},
+        "baseline_learning": {"type": "boolean", "default": true},
+        "baseline_learning_days": {"type": "integer", "minimum": 1, "maximum": 90, "default": 7},
+        "anomaly_threshold": {"type": "number", "minimum": 0.5, "maximum": 5.0, "default": 2.0},
+        "monitored_tools": {"type": "array", "items": {"type": "string"}},
+        "sensitive_paths": {"type": "array", "items": {"type": "string"}},
+        "dangerous_commands": {"type": "array", "items": {"type": "string"}},
+        "exfiltration_patterns": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "sandbox": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean", "default": true},
+        "default_level": {"type": "integer", "minimum": 0, "maximum": 4, "default": 1},
+        "auto_assessment": {"type": "boolean", "default": true},
+        "trust_weights": {
+          "type": "object",
+          "properties": {
+            "signature": {"type": "number", "minimum": 0, "maximum": 1},
+            "reputation": {"type": "number", "minimum": 0, "maximum": 1},
+            "static_analysis": {"type": "number", "minimum": 0, "maximum": 1}
+          },
+          "additionalProperties": false
+        },
+        "trusted_sources": {"type": "array", "items": {"type": "string"}},
+        "container": {
+          "type": "object",
+          "properties": {
+            "image": {"type": "string"},
+            "memory_limit": {"type": "string"},
+            "cpu_limit": {"type": "string"},
+            "network": {"type": "string", "enum": ["none", "bridge", "host"]},
+            "timeout": {"type": "integer", "minimum": 1}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean", "default": true},
+        "storage": {
+          "type": "object",
+          "properties": {
+            "type": {"type": "string", "enum": ["sqlite", "postgresql"], "default": "sqlite"},
+            "path": {"type": "string"},
+            "retention_days": {"type": "integer", "minimum": 1, "default": 7}
+          },
+          "additionalProperties": false
+        },
+        "events": {"type": "array", "items": {"type": "string"}},
+        "include_content": {"type": "boolean", "default": false},
+        "compression": {"type": "boolean", "default": true}
+      },
+      "additionalProperties": false
+    },
+    "siem": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean", "default": false},
+        "adapter": {"type": ["string", "null"], "enum": ["splunk", "sentinel", "elastic", "syslog", null]},
+        "endpoint": {"type": ["string", "null"]},
+        "format": {"type": "string", "enum": ["cef", "leef", "json", "syslog"], "default": "cef"},
+        "batch_size": {"type": "integer", "minimum": 1, "default": 100},
+        "flush_interval": {"type": "integer", "minimum": 1, "default": 30},
+        "tls": {
+          "type": "object",
+          "properties": {
+            "enabled": {"type": "boolean", "default": true},
+            "verify": {"type": "boolean", "default": true},
+            "cert_path": {"type": ["string", "null"]}
+          },
+          "additionalProperties": false
+        },
+        "auth": {
+          "type": "object",
+          "properties": {
+            "type": {"type": ["string", "null"], "enum": ["token", "basic", "oauth", null]},
+            "token_env": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "retry": {
+          "type": "object",
+          "properties": {
+            "max_attempts": {"type": "integer", "minimum": 1, "default": 3},
+            "backoff_seconds": {"type": "integer", "minimum": 1, "default": 5}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "compliance": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean", "default": false},
+        "frameworks": {"type": "array", "items": {"type": "string", "enum": ["soc2", "hipaa", "gdpr"]}},
+        "report_schedule": {"type": "string", "enum": ["daily", "weekly", "monthly"], "default": "weekly"},
+        "report_path": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "hook_timeout": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5},
+        "max_pattern_length": {"type": "integer", "minimum": 1000, "default": 10000},
+        "cache_patterns": {"type": "boolean", "default": true},
+        "async_logging": {"type": "boolean", "default": true}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
